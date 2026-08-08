@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Во имя греческого и всего хорошего</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300;400;500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F7F1E5;
+  --ink:#14261E;
+  --soft:#5C6B5F;
+  --olive:#8E9A47;
+  --pink:#F2848B;
+  --teal:#7FBFB1;
+  --yellow:#E9AE2E;
+  --line:rgba(20,38,30,.14);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:'Commissioner',system-ui,sans-serif;
+  font-weight:400;
+  font-size:17px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:640px;margin:0 auto;padding:20px 22px 64px}
+p{margin:0}
+
+/* ————— шапка: единственный «плакат» на странице ————— */
+.sign{
+  position:relative;
+  border:3px solid var(--ink);
+  padding:52px 30px 40px;
+  text-align:center;
+  overflow:hidden;
+  margin-bottom:58px;
+}
+.sign::before{
+  content:"";position:absolute;inset:8px;
+  border:1.5px solid var(--ink);border-radius:16px;pointer-events:none;
+}
+.corner{position:absolute;width:66px;height:66px}
+.tl{top:0;left:0;background:var(--olive);border-bottom-right-radius:100%}
+.tr{top:0;right:0;background:var(--pink);border-bottom-left-radius:100%}
+.bl{bottom:0;left:0;background:var(--yellow);border-top-right-radius:100%}
+.br{bottom:0;right:0;background:var(--teal);border-top-left-radius:100%}
+
+.sign h1{
+  position:relative;
+  margin:0;
+  font-weight:900;
+  font-size:clamp(30px,7.6vw,52px);
+  line-height:1.02;
+  letter-spacing:-.025em;
+  text-transform:uppercase;
+  text-shadow:3px 3px 0 var(--olive);
+}
+.sign .gr{
+  position:relative;
+  margin-top:20px;
+  font-size:14px;font-weight:300;font-style:italic;
+  color:var(--soft);
+}
+.when{
+  position:relative;
+  margin-top:26px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--olive);
+}
+
+/* ————— вводка ————— */
+.lede{
+  font-size:19px;line-height:1.6;font-weight:500;
+  margin-bottom:52px;
+}
+.lede em{font-style:normal;font-weight:700}
+
+/* ————— заголовок раздела ————— */
+h2{
+  font-size:13px;font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;
+  color:var(--soft);
+  margin:0 0 4px;
+}
+.sec{margin-bottom:52px}
+
+/* ————— список пунктов ————— */
+.item{
+  padding:24px 0;
+  border-top:1px solid var(--line);
+  display:grid;
+  grid-template-columns:14px 1fr;
+  gap:18px;
+  align-items:start;
+}
+.item:last-child{border-bottom:1px solid var(--line)}
+.dot{
+  width:14px;height:14px;margin-top:9px;border-radius:50%;
+}
+.item h3{
+  margin:0;
+  font-size:21px;font-weight:700;letter-spacing:-.01em;
+}
+.item .alt{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--soft);
+  margin:2px 0 10px;
+}
+.item p + p{margin-top:8px}
+
+/* ————— курс коз ————— */
+.rate{
+  margin:52px 0;
+  padding:30px 26px;
+  background:var(--ink);
+  color:var(--cream);
+  text-align:center;
+}
+.rate .big{
+  font-size:clamp(21px,5.4vw,29px);
+  font-weight:900;text-transform:uppercase;letter-spacing:-.01em;
+  line-height:1.15;
+}
+.rate .alt{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--teal);margin-top:9px;
+}
+.rate p{
+  margin:16px auto 0;max-width:38ch;
+  font-size:15px;font-weight:300;
+  color:rgba(247,241,229,.8);
+}
+
+/* ————— просьбы ————— */
+.ask{
+  padding:22px 0;
+  border-top:1px solid var(--line);
+  display:grid;grid-template-columns:26px 1fr;gap:18px;
+}
+.ask:last-of-type{border-bottom:1px solid var(--line)}
+.ask .n{
+  font-family:'JetBrains Mono',monospace;
+  font-size:13px;color:var(--olive);margin-top:4px;
+}
+.ask h3{margin:0 0 6px;font-size:18px;font-weight:700}
+.ask p{font-size:15.5px;color:#2E3F36}
+
+/* ————— финал ————— */
+.end{
+  margin-top:58px;padding-top:34px;
+  border-top:2px solid var(--ink);
+  text-align:center;
+}
+.end .bye{
+  font-size:clamp(30px,7.4vw,46px);font-weight:900;
+  text-transform:uppercase;letter-spacing:-.02em;
+  text-shadow:3px 3px 0 var(--teal);
+}
+.end .where{margin-top:18px;font-size:15px;color:var(--soft)}
+.end a{
+  color:var(--ink);font-weight:500;
+  text-decoration-color:var(--pink);text-decoration-thickness:2px;
+  text-underline-offset:4px;
+}
+a:focus-visible{outline:3px solid var(--pink);outline-offset:4px}
+
+@media (max-width:480px){
+  body{font-size:16px}
+  .wrap{padding:16px 18px 52px}
+  .sign{padding:44px 20px 34px}
+  .corner{width:50px;height:50px}
+  .lede{font-size:17.5px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="sign">
+    <span class="corner tl"></span><span class="corner tr"></span>
+    <span class="corner bl"></span><span class="corner br"></span>
+    <h1>Во имя<br>греческого<br>и всего<br>хорошего</h1>
+    <p class="gr">στο όνομα των ελληνικών και όλων των καλών</p>
+    <p class="when">Воскресенье · 18:00</p>
+  </header>
+
+  <p class="lede">Собираемся у меня отметить сданный греческий — или просто всё хорошее. <em>Сдавать экзамен для входа не обязательно.</em></p>
+
+  <section class="sec">
+    <h2>Что будет</h2>
+
+    <div class="item">
+      <span class="dot" style="background:var(--olive)"></span>
+      <div>
+        <h3>Настолки</h3>
+        <p class="alt">two tables</p>
+        <p>Два стола: за одним играем на русском, за другим — на любом языке, включая полное его отсутствие.</p>
+        <p>Ходить между столами можно свободно.</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="dot" style="background:var(--pink)"></span>
+      <div>
+        <h3>Барбекю</h3>
+        <p class="alt">food &amp; bar</p>
+        <p>Курица и овощи с меня. Снеки и питьё — на свой вкус, приносите что любите.</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="dot" style="background:var(--teal)"></span>
+      <div>
+        <h3>Мини-маркет</h3>
+        <p class="alt">open all evening</p>
+        <p>Работает весь вечер. Прилавок с мелочами, всё продаётся за коз.</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="dot" style="background:var(--yellow)"></span>
+      <div>
+        <h3>Фотоуголок</h3>
+        <p class="alt">instant photos</p>
+        <p>Моментальные снимки — можно забрать с собой на память.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="rate">
+    <div class="big">1 победа = 1 коза</div>
+    <div class="alt">1 win = 1 goat · 1 νίκη = 1 κατσίκα</div>
+    <p>Выигранная партия в любой игре приносит одну козу. Козы тратятся на мини-маркете.</p>
+  </div>
+
+  <section class="sec">
+    <h2>Две просьбы — обе необязательные</h2>
+
+    <div class="ask">
+      <span class="n">01</span>
+      <div>
+        <h3>Что-нибудь на прилавок</h3>
+        <p>Мелкое и ненужное из дома: странный сувенир, лишняя свечка, книжка, растение, смешная штука. Покупать специально не надо — смысл в том, чтобы вещи нашли новых хозяев.</p>
+      </div>
+    </div>
+
+    <div class="ask">
+      <span class="n">02</span>
+      <div>
+        <h3>Гирлянды и огоньки</h3>
+        <p>Если есть — привозите. Моих может не хватить, а чем больше света, тем уютнее.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="end">
+    <p class="bye">Τα λέμε!</p>
+    <p class="where">Начинаем в 18:00 · <a href="https://maps.app.goo.gl/ikmV4wj7DfF3Gz9P6?g_st=ipc">Тутъ</a></p>
+  </footer>
+
+</div>
+</body>
+</html>
