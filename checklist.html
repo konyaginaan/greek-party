@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Чеклист: вечеринка</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300;400;500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F7F1E5; --ink:#14261E; --soft:#5C6B5F;
+  --olive:#8E9A47; --pink:#F2848B; --teal:#7FBFB1;
+  --line:rgba(20,38,30,.14);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--cream);color:var(--ink);
+  font-family:'Commissioner',system-ui,sans-serif;font-size:17px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:560px;margin:0 auto;padding:26px 20px 60px}
+
+header{margin-bottom:8px}
+h1{
+  font-size:clamp(26px,7vw,38px);font-weight:900;text-transform:uppercase;
+  letter-spacing:-.025em;margin:0;line-height:1.05;
+  text-shadow:3px 3px 0 var(--olive);
+}
+.progress{
+  font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--soft);margin-top:14px;
+}
+.bar{height:5px;background:rgba(20,38,30,.1);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--olive);transition:width .3s}
+
+h2{
+  font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--soft);margin:40px 0 2px;
+}
+
+label{
+  display:grid;grid-template-columns:26px 1fr;gap:14px;align-items:start;
+  padding:15px 2px;border-top:1px solid var(--line);cursor:pointer;
+}
+label:last-of-type{border-bottom:1px solid var(--line)}
+input{
+  appearance:none;-webkit-appearance:none;
+  width:24px;height:24px;margin:0;flex:none;
+  border:2.5px solid var(--ink);background:transparent;cursor:pointer;
+  position:relative;border-radius:3px;
+}
+input:checked{background:var(--olive);border-color:var(--olive)}
+input:checked::after{
+  content:"";position:absolute;left:7px;top:2px;
+  width:6px;height:12px;border:solid var(--cream);
+  border-width:0 3px 3px 0;transform:rotate(45deg);
+}
+input:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.txt{font-weight:500;transition:opacity .2s}
+.note{
+  display:block;font-size:14px;font-weight:300;color:var(--soft);margin-top:3px;
+}
+input:checked ~ div .txt{opacity:.38;text-decoration:line-through}
+input:checked ~ div .note{opacity:.38}
+
+.reset{
+  margin-top:36px;background:none;border:2px solid var(--ink);
+  font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;padding:10px 16px;cursor:pointer;color:var(--ink);
+}
+.reset:hover{background:var(--ink);color:var(--cream)}
+.status{font-size:13px;color:var(--soft);margin-top:14px;min-height:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Чеклист<br>вечеринки</h1>
+    <div class="progress" id="count">загружаю…</div>
+    <div class="bar"><i id="bar"></i></div>
+  </header>
+
+  <h2>Суббота</h2>
+  <div id="sat"></div>
+
+  <h2>Воскресенье</h2>
+  <div id="sun"></div>
+
+  <button class="reset" id="reset">Сбросить все</button>
+  <div class="status" id="status"></div>
+</div>
+
+<script>
+const TASKS = {
+  sat: [
+    ["s1", "Уборка"],
+    ["s2", "Забрать у соседа стол, стулья, посуду"],
+    ["s3", "Магазин", "Овощи, питы, соусы, арбуз, вода, лёд, одноразовая посуда, мусорные пакеты. Уголь и курица — уточнить у Джо"],
+    ["s4", "Распечатать 8 листов", "5 табличек + 3 коз. Печать 100%, без «вписать в страницу»"],
+    ["s5", "Вырезать таблички и коз"],
+    ["s6", "Разложить лоты маркета, проставить цены", "Половину убрать в запас — выложить позже вечером"],
+    ["s7", "Проверить плёнку Instax, гирлянды, маркеры"],
+    ["s8", "Напомнить гостям время и ссылку"]
+  ],
+  sun: [
+    ["v1", "Нарезать овощи"],
+    ["v2", "Расставить таблички"],
+    ["v3", "Собрать буфет и игровые столы"],
+    ["v4", "Поставить холст и маркет", "Нарисовать первый круг самой"],
+    ["v5", "Развесить гирлянды до темноты"],
+    ["v6", "Освободить полку в холодильнике"],
+    ["v7", "Козы в миску, лист для подсчёта на холодильник"]
+  ]
+};
+const KEY = "party-checklist";
+let state = {};
+
+function render() {
+  for (const [sec, list] of Object.entries(TASKS)) {
+    document.getElementById(sec).innerHTML = list.map(([id, title, note]) => `
+      <label>
+        <input type="checkbox" data-id="${id}" ${state[id] ? "checked" : ""}>
+        <div>
+          <span class="txt">${title}</span>
+          ${note ? `<span class="note">${note}</span>` : ""}
+        </div>
+      </label>`).join("");
+  }
+  document.querySelectorAll("input[data-id]").forEach(el => {
+    el.addEventListener("change", () => {
+      state[el.dataset.id] = el.checked;
+      save();
+      tally();
+    });
+  });
+  tally();
+}
+
+function tally() {
+  const all = [...Object.values(TASKS)].flat().length;
+  const done = Object.values(state).filter(Boolean).length;
+  document.getElementById("count").textContent =
+    done === all ? "всё готово · καλή διασκέδαση!" : `сделано ${done} из ${all}`;
+  document.getElementById("bar").style.width = (done / all * 100) + "%";
+}
+
+async function save() {
+  try {
+    await Promise.resolve(localStorage.setItem(KEY, JSON.stringify(state)));
+    document.getElementById("status").textContent = "";
+  } catch (e) {
+    document.getElementById("status").textContent = "не удалось сохранить";
+  }
+}
+
+async function load() {
+  try {
+    const r = { value: localStorage.getItem(KEY) };
+    if (r && r.value) state = JSON.parse(r.value);
+  } catch (e) {
+    state = {};
+  }
+  render();
+}
+
+document.getElementById("reset").addEventListener("click", async () => {
+  state = {};
+  await save();
+  render();
+});
+
+load();
+</script>
+</body>
+</html>
