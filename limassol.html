@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Собраться в Лимассол</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300;400;500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F7F1E5; --ink:#14261E; --soft:#5C6B5F;
+  --olive:#8E9A47; --pink:#F2848B; --teal:#7FBFB1; --yellow:#E9AE2E;
+  --line:rgba(20,38,30,.14);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--cream);color:var(--ink);
+  font-family:'Commissioner',system-ui,sans-serif;font-size:17px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:560px;margin:0 auto;padding:26px 20px 60px}
+
+h1{
+  font-size:clamp(26px,7vw,38px);font-weight:900;text-transform:uppercase;
+  letter-spacing:-.025em;margin:0;line-height:1.05;
+  text-shadow:3px 3px 0 var(--olive);
+}
+.progress{
+  font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--soft);margin-top:14px;
+}
+.bar{height:5px;background:rgba(20,38,30,.1);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--olive);transition:width .3s}
+
+h2{
+  font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--soft);margin:38px 0 2px;display:flex;align-items:center;gap:9px;
+}
+h2 .d{width:9px;height:9px;border-radius:50%;flex:none}
+
+label{
+  display:grid;grid-template-columns:26px 1fr;gap:14px;align-items:center;
+  padding:13px 2px;border-top:1px solid var(--line);cursor:pointer;
+}
+label:last-of-type{border-bottom:1px solid var(--line)}
+input{
+  appearance:none;-webkit-appearance:none;
+  width:24px;height:24px;margin:0;flex:none;
+  border:2.5px solid var(--ink);background:transparent;cursor:pointer;
+  position:relative;border-radius:3px;
+}
+input:checked{background:var(--olive);border-color:var(--olive)}
+input:checked::after{
+  content:"";position:absolute;left:7px;top:2px;
+  width:6px;height:12px;border:solid var(--cream);
+  border-width:0 3px 3px 0;transform:rotate(45deg);
+}
+input:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.txt{font-weight:500;transition:opacity .2s}
+input:checked ~ .txt{opacity:.38;text-decoration:line-through}
+
+.reset{
+  margin-top:34px;background:none;border:2px solid var(--ink);
+  font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;padding:10px 16px;cursor:pointer;color:var(--ink);
+}
+.reset:hover{background:var(--ink);color:var(--cream)}
+.status{font-size:13px;color:var(--soft);margin-top:12px;min-height:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Собраться<br>в Лимассол</h1>
+  <div class="progress" id="count">загружаю…</div>
+  <div class="bar"><i id="bar"></i></div>
+
+  <div id="lists"></div>
+
+  <button class="reset" id="reset">Сбросить все</button>
+  <div class="status" id="status"></div>
+</div>
+
+<script>
+const GROUPS = [
+  ["Ванная", "var(--teal)", [
+    ["b1","Расчёска"],
+    ["b2","Зубная щётка"],
+    ["b3","Умывалка"],
+    ["b4","Резинка для волос"],
+    ["b5","Заколки"],
+    ["b6","Серьги"]
+  ]],
+  ["Пляж", "var(--yellow)", [
+    ["p1","Купальник"],
+    ["p2","Платье для пляжа"],
+    ["p3","Одежда для пляжа"],
+    ["p4","Сумка для пляжа"],
+    ["p5","Сумка со снорклингом"]
+  ]],
+  ["Одежда", "var(--pink)", [
+    ["o1","Домашняя одежда"],
+    ["o2","Носки"],
+    ["o3","Трусы"]
+  ]],
+  ["С собой", "var(--olive)", [
+    ["s1","Ключи от машины"],
+    ["s2","Айкос"],
+    ["s3","Бутылка с водой"],
+    ["s4","Ноутбук"],
+    ["s5","Для занятия греческим"]
+  ]]
+];
+
+const KEY = "limassol-bag";
+let state = {};
+
+function render(){
+  document.getElementById("lists").innerHTML = GROUPS.map(([title,color,items]) => `
+    <h2><span class="d" style="background:${color}"></span>${title}</h2>
+    ${items.map(([id,txt]) => `
+      <label>
+        <input type="checkbox" data-id="${id}" ${state[id] ? "checked" : ""}>
+        <span class="txt">${txt}</span>
+      </label>`).join("")}
+  `).join("");
+
+  document.querySelectorAll("input[data-id]").forEach(el => {
+    el.addEventListener("change", () => {
+      state[el.dataset.id] = el.checked;
+      save(); tally();
+    });
+  });
+  tally();
+}
+
+function tally(){
+  const all = GROUPS.reduce((n,g) => n + g[2].length, 0);
+  const done = Object.values(state).filter(Boolean).length;
+  document.getElementById("count").textContent =
+    done === all ? "всё собрано · καλό ταξίδι!" : `собрано ${done} из ${all}`;
+  document.getElementById("bar").style.width = (done/all*100) + "%";
+}
+
+async function save(){
+  try { await Promise.resolve(localStorage.setItem(KEY, JSON.stringify(state)));
+        document.getElementById("status").textContent = ""; }
+  catch(e){ document.getElementById("status").textContent = "не удалось сохранить"; }
+}
+
+async function load(){
+  try { const r = { value: localStorage.getItem(KEY) };
+        if (r && r.value) state = JSON.parse(r.value); }
+  catch(e){ state = {}; }
+  render();
+}
+
+document.getElementById("reset").addEventListener("click", async () => {
+  state = {}; await save(); render();
+});
+
+load();
+</script>
+</body>
+</html>
